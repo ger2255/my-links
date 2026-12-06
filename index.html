@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>הקישורים שלי</title>
+  <script>
+    // Apply the saved (or system) theme before first paint to avoid a flash.
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('theme'); } catch (e) {}
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="title-row">
+      <h1>הקישורים שלי</h1>
+      <span class="mock-badge">נתוני דמה</span>
+    </div>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">מצב כהה</button>
+  </header>
+
+  <section class="controls" aria-label="חיפוש וסינון">
+    <label for="search" class="visually-hidden">חיפוש קישורים</label>
+    <input type="search" id="search" class="search" placeholder="חיפוש לפי כותרת או תיאור…" autocomplete="off">
+    <div id="filters" class="filters" role="group" aria-label="סינון לפי קטגוריה"></div>
+  </section>
+
+  <main>
+    <p id="status" class="status" aria-live="polite" hidden></p>
+    <ul id="links" class="links"></ul>
+  </main>
+</body>
+</html>
