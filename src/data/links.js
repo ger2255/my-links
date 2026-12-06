@@ -62,19 +62,19 @@ export const mockLinks = [
   },
   {
     title: 'הבלוג שלי',
-    url: 'https://example.com/blog/a-very-long-path-segment-that-should-wrap-nicely-on-small-screens',
+    url: 'https://ger2255.io/my-links',
     category: 'אישי',
     description: 'מה שאני כותב על הדרך ללמוד פיתוח אתרים.',
   },
   {
     title: 'תיק עבודות',
-    url: 'https://example.com/portfolio',
+    url: 'https://github.com/ger2255',
     category: 'אישי',
     description: 'פרויקטים שבניתי במהלך הקורס.',
   },
   {
     title: 'רשימת קריאה',
-    url: 'https://example.com/reading-list',
+    url: 'https://github.com/ger2255/my-links',
     category: 'אישי',
     description: 'ספרים ומאמרים שאני רוצה לקרוא.',
   },
